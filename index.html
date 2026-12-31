@@ -40,6 +40,15 @@ main{padding-top:38px}
 .right .glow{animation-delay:-2s}
 @keyframes shine{to{filter:drop-shadow(0 0 6px #ffe0a2)}}
 }
+#wish{position:relative}
+#flare{display:inline-block;position:relative;color:#ab650c;font-style:normal;margin-right:.28em}
+#flare::before{content:"";position:absolute;inset:-55% -90%;background:radial-gradient(closest-side,#fff 5%,#ffdc65aa 40%,transparent);pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ #flare{animation:flash .68s ease-out}
+ #flare::before{animation:halo .64s ease-out}
+ @keyframes flash{0%{transform:scale(.25) rotate(-45deg)}30%{transform:scale(2);color:#ffbd29;text-shadow:0 0 9px #ff9500}100%{transform:scale(1)}}
+ @keyframes halo{20%{opacity:1}100%{opacity:0}}
+}
 </style>
 <svg class="corner" aria-hidden="true" viewBox="0 0 150 155">
 <defs>
@@ -85,8 +94,13 @@ function show(k){
  const fresh=!seen.has(k);
  seen.add(k);
  el('status').textContent='Uva '+k+' · '+seen.size+' de 12 abiertas';
- el('wish').textContent=wishes[k-1];
- if(motion)el('wish').animate([{opacity:0,transform:'translateY(7px)'},{opacity:1}],350);
+ const flare=document.createElement('span'), message=document.createElement('span');
+ flare.id='flare';
+ flare.setAttribute('aria-hidden','true');
+ flare.textContent='✦';
+ message.textContent=wishes[k-1];
+ el('wish').replaceChildren(flare,message);
+ if(motion)message.animate([{opacity:0},{opacity:1}],{delay:200,duration:350,fill:'backwards'});
  if(seen.size===12){
  el('toast').textContent='¡Feliz 2027! Que nos sobren motivos para brindar.';
  if(motion&&fresh)sparkle(true);
