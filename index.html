@@ -25,7 +25,7 @@ footer{margin-top:14px}
 #send{background:#ecc989;color:#102f26;border-radius:30px;padding:0 22px;font-weight:bold}
 #reset{text-decoration:underline;text-underline-offset:4px;margin-left:8px}
 i{position:fixed;pointer-events:none;color:#ffd588;font-style:normal;z-index:-1}
-#toast{font-size:21px;color:#ffe49f}
+#toast{font-weight:bold;font-size:21px;color:#ffe49f}
 @media(max-height:490px){#fruit{--d:54px}}
 
 body{overflow-x:hidden}
@@ -75,11 +75,11 @@ main{padding-top:38px}
 </svg></section>
 <article aria-live="polite"><small id="status"></small><strong id="wish"></strong></article>
 <p id="toast" role="status"></p>
-<div class="note">Gracias por ser parte de mi año. Esta noche, al brindar, voy a pedir que en 2027 tengamos más tiempo para vernos y abrazarnos.<em>Con cariño, Patty ♥</em></div>
+<div class="note"><em>Con cariño Patty ♥</em></div>
 <footer><button id="send">Compartir deseos</button><button id="reset">Reiniciar</button></footer>
 </main>
 <script>
-const wishes=['Salud para disfrutar cada día','Amor que se sienta en casa','Paz para dormir sin pendientes','Tiempo para estar juntos','Trabajo que dé frutos','Amigos que sepan escuchar','Risas que nos hagan llorar','Valor para empezar de nuevo','Abundancia en cada mesa','Viajes que se vuelvan historias','Sueños que por fin se cumplan','Abrazos que duren un poquito más'];
+const wishes=["Te deseo salud para ti y los tuyos.","Te deseo mucho amor.","Te deseo paz en casa.","Te deseo alegría todos los días","Te deseo amistades sinceras","Te deseo metas cumplidas","Te deseo trabajo y abundancia","Te deseo nuevas aventuras","Te deseo abundancia en cada mesa","Te deseo valor para empezar","Te deseo tiempo con quien quieres.","Te deseo risas que no se acaben"];
 const el=id=>document.getElementById(id), seen=new Set(), motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sparkle(final=false){
  for(let n=0;n<(final?80:44);n++){
@@ -102,7 +102,7 @@ function show(k){
  el('wish').replaceChildren(flare,message);
  if(motion)message.animate([{opacity:0},{opacity:1}],{delay:200,duration:350,fill:'backwards'});
  if(seen.size===12){
- el('toast').textContent='¡Feliz 2027! Que nos sobren motivos para brindar.';
+ el('toast').textContent='¡Que 2027 te traiga todo eso y más!';
  if(motion&&fresh)sparkle(true);
  }}
 let count=0;
@@ -121,7 +121,7 @@ el('reset').onclick=()=>{
 el('reset').onclick();
 el('send').onclick=async()=>{
  const web=/^https?:$/.test(location.protocol);
- const text='¡Feliz Navidad! 🍇 Te dejo 12 deseos para el 2027. Con cariño, Patty ♥\n'+(web?location.href:wishes.map((w,i)=>(i+1)+'. '+w).join('\n'));
+ const text='¡Feliz Navidad! 🍇 Te dejo 12 deseos para el 2027. Con cariño Patty ♥\n'+(web?location.href:wishes.map((w,i)=>(i+1)+'. '+w).join('\n'));
  try{if(navigator.share)await navigator.share({text});else throw Error()}
  catch(e){if(e.name!=='AbortError')location.href='https://wa.me/?text='+encodeURIComponent(text)}
 };
